@@ -22,13 +22,11 @@ jobs:
     name: Build Windows, Web/PWA & Android
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository (with LFS)
+      - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          lfs: true
 
       - name: Set up Java 17 (for Android APK)
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -86,11 +84,10 @@ jobs:
   build-ios-unsigned-ipa:
     name: Build Optional Unsigned iOS IPA (Sideload)
     runs-on: macos-latest
+    continue-on-error: true
     steps:
-      - name: Checkout repository (with LFS)
+      - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          lfs: true
 
       - name: Download Godot macOS & Export Templates
         run: |
@@ -105,8 +102,11 @@ jobs:
         run: |
           GODOT_BIN="/tmp/godot/Godot.app/Contents/MacOS/Godot"
           "$GODOT_BIN" --headless --path game --import --quit
-          "$GODOT_BIN" --headless --path game --export-release "iOS" "../builds/ios/BahayNgLagim.xcodeproj"
-          xcodebuild -project builds/ios/BahayNgLagim.xcodeproj -scheme BahayNgLagim -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" CONFIGURATION_BUILD_DIR="$PWD/builds/ios/out" build
+          "$GODOT_BIN" --headless --path game --export-release "iOS" "../builds/ios/BahayNgLagim.ipa"
+          PROJECT=$(find builds/ios -maxdepth 2 -name "*.xcodeproj" | head -n 1)
+          echo "Detected Xcode project: $PROJECT"
+          SCHEME=$(basename "$PROJECT" .xcodeproj)
+          xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" CONFIGURATION_BUILD_DIR="$PWD/builds/ios/out" build
           mkdir -p builds/ios/Payload
           cp -r builds/ios/out/*.app builds/ios/Payload/
           cd builds/ios && zip -qr ../BahayNgLagim-iOS-Unsigned-Sideload.ipa Payload
@@ -120,6 +120,7 @@ jobs:
   publish-release:
     name: Create GitHub Release
     needs: [build-windows-web-android, build-ios-unsigned-ipa]
+    if: ${{ always() && needs.build-windows-web-android.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Download all artifacts
@@ -139,5 +140,5 @@ jobs:
             - **Windows PC:** Download `BahayNgLagim-Windows.zip`, unzip, and run `BahayNgLagim.exe`.
             - **Android:** Download `BahayNgLagim.apk` and tap to install (enable *Install unknown apps*).
             - **iOS (Recommended Free Option):** Play directly in Safari on our landing page and tap **Share → Add to Home Screen** (no expiry, no Mac needed!).
-            - **iOS (Optional Sideload):** `BahayNgLagim-iOS-Unsigned-Sideload.ipa` for AltStore / SideStore / Sideloadly users.
+            - **iOS (Optional Sideload):** `BahayNgLagim-iOS-Unsigned-Sideload.ipa` (if attached) for AltStore / SideStore / Sideloadly users.
           files: release_files/*
