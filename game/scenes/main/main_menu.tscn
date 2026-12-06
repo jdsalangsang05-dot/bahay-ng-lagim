@@ -1,0 +1,288 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/main_menu_bg.jpg" id="2_bg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
+bg_color = Color(0.05, 0.04, 0.06, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.24, 0.16, 0.65)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="CoverArt" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DarkVignette" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.015, 0.025, 0.52)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 26
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 13
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.87, 0.72, 1)
+theme_override_font_sizes/font_size = 38
+text = "BAHAY NG LAGIM"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.28, 0.2, 1)
+theme_override_font_sizes/font_size = 18
+text = "BAGO MAG-UMAGA"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="DifficultyRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DifficultyPrompt" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/DifficultyRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Difficulty:"
+
+[node name="DifficultyOption" type="OptionButton" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/DifficultyRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 40)
+layout_mode = 2
+
+[node name="DifficultySummary" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.75, 0.7, 1)
+theme_override_font_sizes/font_size = 13
+text = "5 Nights · 1 primary + 1 secondary randomized threat"
+autowrap_mode = 3
+
+[node name="PlayButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "ENTER THE HOUSE"
+
+[node name="SecondaryRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DossierButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/SecondaryRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "FOLKLORE DOSSIER"
+
+[node name="SettingsButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/SecondaryRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SETTINGS"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "QUIT"
+
+[node name="StatusLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.6, 0.58, 1)
+theme_override_font_sizes/font_size = 12
+text = "Ready"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="DossierPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.0
+offset_top = -235.0
+offset_right = 330.0
+offset_bottom = 235.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="Margin" type="MarginContainer" parent="DossierPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 22
+
+[node name="VBox" type="VBoxContainer" parent="DossierPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DossierTitle" type="Label" parent="DossierPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.68, 1)
+theme_override_font_sizes/font_size = 22
+text = "PHILIPPINE FOLKLORE DOSSIER"
+horizontal_alignment = 1
+
+[node name="DossierBody" type="Label" parent="DossierPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.84, 0.82, 0.78, 1)
+theme_override_font_sizes/font_size = 13
+text = "• ASWANG / TIKTIK: Hunts by sound. Its 'tik-tik' call grows QUIETER when right behind you and LOUDER when far away. Counter: Buntot Pagi (stun) or Asin (salt ring).
+
+• TIYANAK: Mimics a crying baby in dark rooms & the Silong to lure you. Ambushes rapidly when approached. Counter: Bawang (Garlic Braid) forces it to flee.
+
+• MANANANGGAL: Patrols the Azotea & Courtyard skies; drawn to your Gasera light outdoors. Counter: Kill your light, or find its hidden severed lower torso and pour Asin to banish it permanently.
+
+• KAPRE: Lurks in the Balete tree. When its amber eyes flare and it laughs, walking openly with your lamp triggers Naliligaw (disorientation). Counter: Crouch & extinguish lamp.
+
+• DUWENDE (Hard/Nightmare): Mischievous spirit that silently relocates unattended tools.
+
+ESCAPE ROUTES: (1) Tarangkahan Gate · (2) Back Shed Tricycle · (3) Santo Altar Orasyon."
+autowrap_mode = 3
+
+[node name="DossierClose" type="Button" parent="DossierPanel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "CLOSE DOSSIER"
+
+[node name="SettingsPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -180.0
+offset_right = 250.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="Margin" type="MarginContainer" parent="SettingsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 22
+
+[node name="VBox" type="VBoxContainer" parent="SettingsPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SettingsTitle" type="Label" parent="SettingsPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.68, 1)
+theme_override_font_sizes/font_size = 22
+text = "SETTINGS"
+horizontal_alignment = 1
+
+[node name="VolLabel" type="Label" parent="SettingsPanel/Margin/VBox"]
+layout_mode = 2
+text = "Master Volume (dB):"
+
+[node name="VolumeSlider" type="HSlider" parent="SettingsPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = -24.0
+max_value = 6.0
+step = 1.0
+
+[node name="SensLabel" type="Label" parent="SettingsPanel/Margin/VBox"]
+layout_mode = 2
+text = "Mouse Sensitivity:"
+
+[node name="SensSlider" type="HSlider" parent="SettingsPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = 1.0
+max_value = 6.0
+step = 0.2
+value = 2.5
+
+[node name="QualityRow" type="HBoxContainer" parent="SettingsPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="QLabel" type="Label" parent="SettingsPanel/Margin/VBox/QualityRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Graphics Quality:"
+
+[node name="QualityOption" type="OptionButton" parent="SettingsPanel/Margin/VBox/QualityRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 36)
+layout_mode = 2
+
+[node name="TouchCheck" type="CheckButton" parent="SettingsPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Force Mobile Touch Controls"
+
+[node name="SettingsClose" type="Button" parent="SettingsPanel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "SAVE & CLOSE"

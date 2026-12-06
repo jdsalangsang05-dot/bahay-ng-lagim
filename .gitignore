@@ -1,0 +1,48 @@
+# Godot 4+ specific ignores
+game/.godot/
+game/.mono/
+game/data_*/
+game/mono_crash.*.json
+game/export_presets.cfg.bak
+*.translation
+
+# Builds & Exports (published via GitHub Releases instead of git)
+builds/
+game/builds/
+*.apk
+*.aab
+*.ipa
+*.pck
+*.exe
+*.zip
+*.keystore
+*.jks
+
+# Blender backups
+*.blend1
+*.blend2
+
+# Environment & Secrets (NEVER commit Supabase keys or signing passwords)
+.env
+.env.local
+.env.*.local
+web/.env
+web/.env.local
+supabase/.env
+game/supabase_config.cfg
+
+# Web / Node
+web/node_modules/
+web/dist/
+web/.vite/
+web/public/play/
+npm-debug.log*
+
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+__pycache__/
+*.pyc

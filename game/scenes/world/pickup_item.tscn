@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/pickup_item.gd" id="1_item"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_item"]
+size = Vector3(0.35, 0.22, 0.35)
+
+[sub_resource type="BoxMesh" id="BoxMesh_item"]
+size = Vector3(0.25, 0.15, 0.25)
+
+[node name="PickupItem" type="RigidBody3D"]
+collision_layer = 8
+collision_mask = 1
+mass = 1.2
+script = ExtResource("1_item")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_item")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_item")
+
+[node name="SubtleGlint" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+light_color = Color(1, 0.92, 0.72, 1)
+light_energy = 0.28
+omni_range = 1.6

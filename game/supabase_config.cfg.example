@@ -1,0 +1,7 @@
+[supabase]
+; Copy this file to supabase_config.cfg (which is gitignored) and fill in your
+; dedicated project URL and public anon key from:
+; https://supabase.com/dashboard/project/teadxdmsgidkgeowtyho/settings/api
+; NEVER put the service_role key in this file!
+url="https://teadxdmsgidkgeowtyho.supabase.co"
+anon_key=""

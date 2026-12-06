@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/creatures/aswang_ai.gd" id="1_aswang"]
+[ext_resource type="PackedScene" path="res://assets/models/aswang_creature.glb" id="2_mesh"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_aswang"]
+radius = 0.38
+height = 1.95
+
+[node name="Aswang" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_aswang")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
+shape = SubResource("CapsuleShape3D_aswang")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.65
+target_desired_distance = 0.75
+path_max_distance = 2.0
+
+[node name="EyesMarker" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.72, -0.28)
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="Model" parent="VisualRoot" instance=ExtResource("2_mesh")]
+
+[node name="TiktikAudio" type="AudioStreamPlayer" parent="."]
+
+[node name="StingAudio" type="AudioStreamPlayer" parent="."]

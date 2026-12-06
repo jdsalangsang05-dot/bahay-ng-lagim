@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/creatures/manananggal_ai.gd" id="1_man"]
+[ext_resource type="PackedScene" path="res://assets/models/manananggal_upper.glb" id="2_mesh"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_man"]
+radius = 0.6
+
+[node name="Manananggal" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_man")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("SphereShape3D_man")
+
+[node name="EyesMarker" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.44, -0.22)
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="Model" parent="VisualRoot" instance=ExtResource("2_mesh")]
+
+[node name="WingAudio" type="AudioStreamPlayer3D" parent="."]
+max_distance = 28.0
+unit_size = 7.0
+
+[node name="StingAudio" type="AudioStreamPlayer" parent="."]
